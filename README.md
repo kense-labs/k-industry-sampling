@@ -1,6 +1,6 @@
 # k-industry-sampling
 
-K1855 · 不等距采样重建 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1855 · 不等距采样重建 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 不等距工业测点时序线性插值重建，严格校验时间单调递增、目标时刻不外推且相邻采样均无缺测。
 
@@ -11,7 +11,7 @@ K1855 · 不等距采样重建 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import industry_sampling;`：
 
 ```sh
-k add kense-labs/k-industry-sampling --version "^0.1.0"
+k add kense-labs/k-industry-sampling --version "^0.1.1"
 k lock
 k audit
 ```
