@@ -10,5 +10,10 @@ fn main() {
     let bad = industry_sampling::resample(ts[..], vs[..], 3, 40);
     assert(!bad.ok && bad.rc == 2);
     assert(industry_sampling::sampling_diagnostic(bad.rc) == "target_time_outside_sample_span");
+
+    let b1 = industry_sampling::resample(ts[..], vs[..], 1, 0);
+    assert(!b1.ok && b1.rc == 1);
+    assert(industry_sampling::sampling_diagnostic(0) == "ok");
+    assert(industry_sampling::sampling_diagnostic(1) == "insufficient_or_unsorted_timestamps");
     print("E2E OK");
 }
