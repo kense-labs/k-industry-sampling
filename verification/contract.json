@@ -2,7 +2,7 @@
   "scope": "不等距工业测点时序线性插值重建，严格校验时间单调递增、目标时刻不外推且相邻采样均无缺测。",
   "domain": "插值时刻、单调性破坏与端点数共 16 组不等距采样重建验证。",
   "mutant": [
-    "    if target_t < ts[0] || target_t > ts[n - 1] {",
-    "    if target_t < ts[0] {"
+    "            let v = vals[i] + ((target_t - ts[i]) * (vals[i + 1] - vals[i])) / dt;",
+    "            let v = vals[i];"
   ]
 }
