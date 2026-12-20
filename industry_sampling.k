@@ -1,7 +1,7 @@
 namespace industry_sampling;
 
 import std;
-import .internal.core;
+import .internal.industry_sampling_core;
 
 struct ResampleResult {
     ok:           bool = false,
@@ -16,7 +16,7 @@ fn sampling_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn resample(ts: const i64[:], vals: const i64[:], n: i64, target_t: i64) -> ResampleResult {
-    if n < 2 || n > ts.len || n > vals.len || !core::strictly_increasing(ts, n) {
+    if n < 2 || n > ts.len || n > vals.len || !industry_sampling_core::strictly_increasing(ts, n) {
         return ResampleResult { ok: false, rc: 1, .. };
     }
     if target_t < ts[0] || target_t > ts[n - 1] {

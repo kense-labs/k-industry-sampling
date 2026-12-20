@@ -1,4 +1,4 @@
-namespace core;
+namespace industry_sampling_core;
 
 import std;
 
