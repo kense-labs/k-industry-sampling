@@ -9,13 +9,13 @@ struct ResampleResult {
     interpolated: i64  = 0,
 }
 
-fn sampling_diagnostic(rc: i64) -> const u8[:] {
+inline fn sampling_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "insufficient_or_unsorted_timestamps"; }
     return "target_time_outside_sample_span";
 }
 
-fn resample(ts: const i64[:], vals: const i64[:], n: i64, target_t: i64) -> ResampleResult {
+inline fn resample(ts: const i64[:], vals: const i64[:], n: i64, target_t: i64) -> ResampleResult {
     if n < 2 || n > ts.len || n > vals.len || !industry_sampling_core::strictly_increasing(ts, n) {
         return ResampleResult { ok: false, rc: 1, .. };
     }
